@@ -1,13 +1,13 @@
-# Guidance on making methods more discoverable: making use of `CITATION.cff` files
+# Guidelines on making methods more discoverable: making use of `CITATION.cff` files
 
-Last updated: 15/08/2025
+Last updated: 21/08/2025
 
-Contributors: Helen Rawsthorne, Jez Carter, Robin Long
+Contributors: Helen Rawsthorne, Jeremy Carter, Robin Long
 
 ## Table of Contents <!-- omit in toc -->
 
 - [What we mean by _methods_](#what-we-mean-by-methods)
-- [Why this guidance exists](#why-this-guidance-exists)
+- [Why these guidelines exist](#why-these-guidelines-exist)
 - [What's in it for you](#whats-in-it-for-you)
 - [The Citation File Format (CFF)](#the-citation-file-format-cff)
 
@@ -15,7 +15,7 @@ Contributors: Helen Rawsthorne, Jez Carter, Robin Long
 
 When we talk about methods, we're talking about a wide range of research outputs that take the form of digital assets/objects/resources including but not limited to computational workflows, code, software, algorithms, models and computational notebooks.
 
-## Why this guidance exists
+## Why these guidelines exist
 
 Methods developed at UKCEH are currently difficult to discover. At the moment they are stored in a distributed manner, in locations such as the method author's local computer storage, an internal server or a remote source code repository. As there is no single dedicated and specialised place for them to be stored with appropriate and standardised metadata, their discoverability is heterogeneous and often limited.
 
@@ -23,7 +23,7 @@ The best first step to making UKCEH methods more discoverable is to ask authors 
 
 💡 **GitHub preferred** We recommend storing methods under the [NERC-CEH GitHub organisation](https://github.com/NERC-CEH), not under personal accounts. This ensures better visibility, sustainability, and institutional support. Contact IT support if you need access.
 
-🔭 **Scope** Which methods should be included? We ask for this guidance to be followed for any method that:
+🔭 **Scope** Which methods should be included? We ask for these guidelines to be followed for any method that:
 
 - Supports a published research paper, data product, or report
 - May reasonably be reused (for replication, validation, or adaptation)
@@ -31,7 +31,7 @@ The best first step to making UKCEH methods more discoverable is to ask authors 
 
 ⏩ **In short** If it supports a publication or could be reused, it should have a public repository with proper metadata.
 
-To achieve this goal, rather than creating our own metadata template from scratch, we have chosen to ask authors of methods to use an existing metadata template, the [Citation File Format (CFF)](https://github.com/citation-file-format/citation-file-format), and to complete it in line with the [UKCEH guidance below](#ukceh-guidance-on-producing-citationcff-files). The CFF template is already widely-used and supported by the research/academic software/code community, and its use is considered to be part of community best practice. The file, which contains core metadata and citation information, should be stored in the root of a repository, on the default branch. This metadata template is human-readable _and_ machine-readable, which means that methods and their metadata can be automatically exchanged across repositories, platforms and organisations. This in turn improves the discoverability of methods, as they can be integrated into other catalogues such as the EIDC with minimal effort.
+To achieve this goal, rather than creating our own metadata template from scratch, we have chosen to ask authors of methods to use an existing metadata template, the [Citation File Format (CFF)](https://github.com/citation-file-format/citation-file-format), and to complete it in line with the [UKCEH guidelines below](#ukceh-guidelines-on-producing-citationcff-files). The CFF template is already widely-used and supported by the research/academic software/code community, and its use is considered to be part of community best practice. The file, which contains core metadata and citation information, should be stored in the root of a repository, on the default branch. This metadata template is human-readable _and_ machine-readable, which means that methods and their metadata can be automatically exchanged across repositories, platforms and organisations. This in turn improves the discoverability of methods, as they can be integrated into other catalogues such as the EIDC with minimal effort.
 
 ## What's in it for you
 
@@ -67,7 +67,7 @@ A `CITATION.cff` file is a plain text file formatted with the Citation File Form
 
 ### How to create and store a `CITATION.cff` file
 
-You can use the online tool [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/#/) to quickly and easily generate a `CITATION.cff` file by answering a few simple questions. [More tools](https://github.com/citation-file-format/citation-file-format/blob/main/README.md#tools-to-work-with-citationcff-files-wrench) also exist to generate and manipulate `CITATION.cff` files in other ways. If you do use a tool to automatically generate a CFF file, please check through it manually to ensure correctness and completeness in accordance with the [UKCEH guidance below](#ukceh-guidance-on-producing-citationcff-files).
+You can use the online tool [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/#/) to quickly and easily generate a `CITATION.cff` file by answering a few simple questions. [More tools](https://github.com/citation-file-format/citation-file-format/blob/main/README.md#tools-to-work-with-citationcff-files-wrench) also exist to generate and manipulate `CITATION.cff` files in other ways. If you do use a tool to automatically generate a CFF file, please check through it manually to ensure correctness and completeness in accordance with the [UKCEH guidelines below](#ukceh-guidelines-on-producing-citationcff-files).
 
 Save the file in the root of your repository, in the default branch, as `CITATION.cff` (case sentisive).
 
@@ -75,7 +75,7 @@ Save the file in the root of your repository, in the default branch, as `CITATIO
 
 - For R packages/prjects [`cffr`](https://cran.r-project.org/package=cffr) (pay particular attention when checking the `authors` and `repository` fields)
 
-### UKCEH guidance on producing `CITATION.cff` files
+### UKCEH guidelines on producing `CITATION.cff` files
 
 This section explains which fields in a `CITATION.cff` file must be filled in to comply with UKCEH guidelines. In the table below, the **key** column gives all the possible fields in a `CITATION.cff` file. The **requirement** column indicates whether the key is:
 
