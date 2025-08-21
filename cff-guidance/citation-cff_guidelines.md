@@ -2,7 +2,7 @@
 
 Last updated: 21/08/2025
 
-Contributors: Helen Rawsthorne, Jeremy Carter, Robin Long
+Contributors: [Helen Rawsthorne](https://www.ceh.ac.uk/staff/helen-rawsthorne), [Jeremy Carter](https://www.ceh.ac.uk/staff/jeremy-carter), [Robin Long](https://www.ceh.ac.uk/staff/robin-long)
 
 ## Table of Contents <!-- omit in toc -->
 
@@ -73,47 +73,48 @@ Save the file in the root of your repository, in the default branch, as `CITATIO
 
 🔧 **Recommended tools** to automatically generate `CITATION.cff` files, tried and tested by UKCEH staff:
 
-- For R packages/prjects [`cffr`](https://cran.r-project.org/package=cffr) (pay particular attention when checking the `authors` and `repository` fields)
+- Easy and accessible online tool: [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/#/)
+- For R packages/prjects: [`cffr`](https://cran.r-project.org/package=cffr) (pay particular attention when checking the `authors` and `repository` fields)
 
 ### UKCEH guidelines on producing `CITATION.cff` files
 
 This section explains which fields in a `CITATION.cff` file must be filled in to comply with UKCEH guidelines. In the table below, the **key** column gives all the possible fields in a `CITATION.cff` file. The **requirement** column indicates whether the key is:
 
-- mandatory in the CFF schema,
-- mandatory in UKCEH guidelines (from the moment a repository is created),
-- mandatory in UKCEH guidelines if the author wishes to deposit their method in the UKCEH catalogue,
-- mandatory in UKCEH guidelines after the method has been deposited in any catalogue,
+- required by the CFF schema,
+- required in UKCEH guidelines (from the moment a repository is created),
+- required in UKCEH guidelines if the author wishes to deposit their method in the UKCEH catalogue,
+- required in UKCEH guidelines after the method has been deposited in any catalogue,
 - optional.
 
 The **description** column describes the information that should be given in that field. Many of the descriptions are taken from [CFF's Schema Guide](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md). Beneath the table is an example of what the `CITATION.cff` file of a method published in the EIDC catalogue would look like.
 
-These guidelines are based on the [Citation File Format schema version 1.2.0](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md#guide-to-citation-file-format-schema-version-120).
+These guidelines are based on the [Citation File Format schema version 1.2.0](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md#guide-to-citation-file-format-schema-version-120). The order of the rows follows the ordering of the fields to complete in the online tool [cffinit](https://citation-file-format.github.io/cff-initializer-javascript/#/).
 
 | key | requirement | description |
 | --- | --- | --- |
-| `cff-version` | mandatory (CFF) | The Citation File Format schema version that the `CITATION.cff` file adheres to for providing the citation metadata. |
-| `type` | mandatory (UKCEH) | The type of the work that is being described by this `CITATION.cff` file. The two possible values are `dataset` and `software`. |
-| `title` | mandatory (CFF) | The name of the software or dataset. |
-| `message` | mandatory (CFF) | A message to the human reader of the `CITATION.cff` file to let them know what to do with the citation metadata. The default message is in the example. |
-| `authors`<br>`- given-names`<br>`- family-names`<br>OR<br>`authors`<br>`- name`<br>(at least one of either option) | mandatory (CFF) | The authors of a software or dataset, which can be either people (each with a `given-names` and a `family-names`) or groups/organisations (each with just a `name`). |
-| `authors`<br>`- affiliation`<br>`- orcid`<br>(when the authors are people)<br>`- email` | mandatory (UKCEH) | The authors of a software or dataset, who are people. |
-| `authors`<br>`- address`<br>`- alias`<br>`- city`<br>`- country`<br>`- email`<br>`- fax`<br>`- name-particle`<br>`- name-suffix`<br>`- post-code`<br>`- region`<br>`- tel`<br>`- website` | optional | The authors of a software or dataset, which can be either people or groups/organisations. |
-| `doi` | mandatory (UKCEH) after deposit | The DOI of the software or dataset (when there is only need for one identifier). |
-| `identifiers` | optional | The identifiers of the software or dataset. |
-| `repository-code` | optional | The URL of the work in a source code repository. |
+| `cff-version` | required (CFF) | The Citation File Format schema version that the `CITATION.cff` file adheres to for providing the citation metadata. |
+| `type` | required (UKCEH) | The type of the work that is being described by this `CITATION.cff` file. The two possible values are `dataset` and `software`. |
+| `title` | required (CFF) | The name of the software or dataset. |
+| `message` | required (CFF) | A message to the human reader of the `CITATION.cff` file to let them know what to do with the citation metadata. The default message is in the example. Many CFF generation tools will fill this in automatically with the default message. |
+| `authors`<br>`- given-names`<br>`- family-names`<br>OR<br>`authors`<br>`- name`<br>(at least one of either option) | required (CFF) | Names of the authors of a software or dataset, which can be either people (each with a `given-names` and a `family-names`) or groups/organisations (each with just a `name`). |
+| `authors`<br>`- affiliation`<br>`- orcid`<br>(when the authors are people)<br>`- email` | required (UKCEH) | More details about the human authors of a software or dataset. |
+| `authors`<br>`- address`<br>`- alias`<br>`- city`<br>`- country`<br>`- email`<br>`- fax`<br>`- name-particle`<br>`- name-suffix`<br>`- post-code`<br>`- region`<br>`- tel`<br>`- website` | optional | More details about the authors of a software or dataset, which can be either people or groups/organisations. |
+| `doi` | required (UKCEH) after deposit | The DOI of the software or dataset. |
+| `identifiers`<br>`- description`<br>`- type`<br>`- value` | optional | The identifiers of the software or dataset, which can be of type `doi`, `url`, `swh` (for [Software Heritage Identifiers](https://docs.softwareheritage.org/devel/swh-model/persistent-identifiers.html)) or `other`. |
+| `repository-code` | optional | The URL of the software or dataset in a source code repository. |
 | `url` | optional | The URL of a landing page/website for the software or dataset. |
-| `repository` | mandatory (UKCEH) after deposit | The URL of the software or dataset in a repository/archive (when the repository is neither a source code repository nor a build artifact repository). |
-| `repository-artifact` | optional | The URL of the work in a build artifact/binary repository (when the work is software). |
-| `abstract` | mandatory (UKCEH) | A description of the software or dataset. |
-| `keywords` | mandatory (UKCEH) before desposit | The URLs of keywords that describe the work. |
-| `license`<br>OR<br>`license-url`<br>(at least one of either option) | mandatory (UKCEH) | The [SPDX license identifier(s)](https://spdx.dev/ids/) for the license(s) under which the work is made available, or the URL of the license text(s) under which the software or dataset is licensed (only for non-standard licenses not included in the [SPDX License List](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md#definitionslicense-enum)). When there are multiple licenses, it is assumed their relationship is OR, not AND. |
-| `commit` | optional | The commit hash or revision number of the software version. |
-| `version` | mandatory (UKCEH) before desposit | The version of the software (use of [Semantic Versionning](https://semver.org/) recommended) or of the dataset. |
-| `date-released` | mandatory (UKCEH) after deposit | The date the software or data set has been released. Format is 4-digit year, 2-digit month, 2-digit day of month, separated by dashes. |
-| `contact`<br>`- given-names`<br>`- family-names`<br>`- email`<br>`- affiliation`<br>`- orcid`<br>OR<br>`contact`<br>`- name`<br>`- email`<br>(at least one of either option) | mandatory (UKCEH) before desposit | The contact person, group, company, etc. for the software or dataset. |
-| `contact`<br>`- address`<br>`- alias`<br>`- city`<br>`- country`<br>`- fax`<br>`- name-particle`<br>`- name-suffix`<br>`- post-code`<br>`- region`<br>`- tel`<br>`- website` | optional | The contact person, group, company, etc. for the software or dataset. |
-| `preferred-citation` | optional | A reference to another work that should be cited instead of the software or dataset itself. Note that the principles of [software citation](https://doi.org/10.7717/peerj-cs.86) and [data citation](https://doi.org/10.25490/a97f-egyk) require that software should be cited on the same basis as any other research product such as a paper or a book. Adding a different preferred citation may result in a violation of the respective primary principle, "Importance", when others cite this work. |
-| `references` | optional | Reference(s) to other creative works. Similar to a list of references in a paper, references of the software or dataset may include other software (dependencies), or other research products that the software or dataset builds on, but not work describing the software or dataset. |
+| `repository` | required (UKCEH) after deposit | The URL of the software or dataset in a repository/archive (when the repository is neither a source code repository nor a build artifact repository). |
+| `repository-artifact` | optional | The URL of the software in a build artifact/binary repository (only for software). |
+| `abstract` | required (UKCEH) | A description of the software or dataset. |
+| `keywords` | required (UKCEH) before desposit | The URLs of keywords that describe the software or dataset. |
+| `license`<br>OR<br>`license-url`<br>(at least one of either option) | required (UKCEH) | The [SPDX license identifier(s)](https://spdx.dev/ids/) for the license(s) under which the software or dataset is made available, or the URL of the license text(s) under which the software or dataset is licensed (only for non-standard licenses not included in the [SPDX License List](https://github.com/citation-file-format/citation-file-format/blob/main/schema-guide.md#definitionslicense-enum)). When there are multiple licenses, it is assumed their relationship is OR, not AND. |
+| `commit` | optional | The commit hash or revision number of the software or dataset version. |
+| `version` | required (UKCEH) before desposit | The version of the software (use of [Semantic Versionning](https://semver.org/) recommended) or of the dataset. |
+| `date-released` | required (UKCEH) after deposit | The date on which the software or dataset was released. Format is 4-digit year, 2-digit month, 2-digit day of month, separated by dashes. |
+| `contact`<br>`- given-names`<br>`- family-names`<br>`- email`<br>`- affiliation`<br>`- orcid`<br>OR<br>`contact`<br>`- name`<br>`- email`<br>(at least one of either option) | required (UKCEH) before desposit | The contact person or group/organisation for the software or dataset. |
+| `contact`<br>`- address`<br>`- alias`<br>`- city`<br>`- country`<br>`- fax`<br>`- name-particle`<br>`- name-suffix`<br>`- post-code`<br>`- region`<br>`- tel`<br>`- website` | optional | The contact person or group/organisation for the software or dataset. |
+| `preferred-citation` | optional | A reference to another piece of work that should be cited instead of the software or dataset itself. Note that the principles of [software citation](https://doi.org/10.7717/peerj-cs.86) and [data citation](https://doi.org/10.25490/a97f-egyk) require that software should be cited on the same basis as any other research output such as a publication or a book. Adding a different preferred citation may result in a violation of the respective primary principle, "Importance", when others cite this work. |
+| `references` | optional | Reference(s) to other work. Similar to a list of references in a publication, references of the software or dataset may include other software (dependencies), or other research outputs that the software or dataset builds on, but not work describing the software or dataset. |
 
 ### Example `CITATION.cff` file
 
